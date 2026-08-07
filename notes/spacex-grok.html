@@ -85,9 +85,14 @@
         <td>4体のエージェントが協調して解く <strong>マルチエージェント構成</strong>、コンテキスト 200万トークン、X(旧 Twitter)のリアルタイムデータ連携</td>
       </tr>
       <tr>
+        <td>Grok 4.20</td>
+        <td>2026年2月</td>
+        <td>4エージェント並列協調。内部ピアレビューでハルシネーション率を約12% → 4.2% に削減したとされる</td>
+      </tr>
+      <tr>
         <td>Grok 4.5<br>(内部名 V9-Medium)</td>
         <td>2026年7月8日</td>
-        <td>1.5兆パラメータの MoE。<strong>コーディング特化</strong>で、Cursor 上のデータで学習。$2 / $6(100万トークンあたり入力/出力)と安い</td>
+        <td>1.5兆パラメータの MoE。xAI 初の<strong>コーディング・エージェント特化</strong>モデルで、Cursor 上のデータで学習。コンテキスト 50万トークン、$2 / $6</td>
       </tr>
       <tr>
         <td>Grok 5</td>
@@ -102,71 +107,134 @@
 
     <h2>他の AI との性能比較</h2>
 
-    <h3>総合スコア(Artificial Analysis Intelligence Index / 2026年8月時点)</h3>
+    <div class="note-box">
+      結論を先に。Grok 4.5 は<strong>総合知能では4位、エージェント用途では1位</strong>という、
+      得意分野がはっきり割れたモデルです。
+      「全体的に劣る」わけでも「最強」でもなく、<strong>用途で評価が反転します</strong>。
+    </div>
+
+    <h3>1. 総合スコア(Artificial Analysis Intelligence Index / 2026年8月)</h3>
     <table>
       <tr><th>順位</th><th>モデル</th><th>スコア</th></tr>
       <tr><td>1</td><td>Claude Opus 5</td><td>61〜63</td></tr>
       <tr><td>2</td><td>Claude Fable 5</td><td>60</td></tr>
       <tr><td>3</td><td>GPT-5.6 Sol</td><td>59</td></tr>
       <tr><td>-</td><td>K3(オープンウェイト最高)</td><td>57</td></tr>
-      <tr><td>4</td><td><strong>Grok 4.5</strong></td><td><strong>54</strong></td></tr>
+      <tr><td>4</td><td><strong>Grok 4.5</strong></td><td><strong>54</strong>(high 設定で 56)</td></tr>
     </table>
     <p>
-      集計サイトによって指数のバージョンが違い、同じ Claude Opus 5 が「63」「61」「60.7%」と表記揺れします。
+      同カテゴリのモデルの中央値が 33 なので、54〜56 は<strong>十分にフロンティア級</strong>です。
+      ただしトップ3とは5〜7ポイント差があります。
+      なお集計サイトによって指数のバージョンが違い、同じ Claude Opus 5 が「63」「61」「60.7%」と表記揺れします。
       <strong>順位の傾向</strong>を見るものと考えたほうが無難です。
-      Grok 4.5 はフロンティア級の4位につけていますが、トップ集団とは数ポイントの差があります。
     </p>
 
-    <h3>コーディング</h3>
+    <h3>2. コーディング(SWE-bench Verified)</h3>
     <table>
-      <tr><th>モデル</th><th>ベンチマーク</th><th>スコア</th></tr>
-      <tr><td>GPT-5.5</td><td>SWE-Bench Verified</td><td>88.7%</td></tr>
-      <tr><td>Grok 4</td><td>SWE-bench</td><td>75%</td></tr>
-      <tr><td>GPT-5.4</td><td>SWE-bench</td><td>74.9%</td></tr>
-      <tr><td>Claude</td><td>SWE-bench</td><td>74%+</td></tr>
-      <tr><td>Gemini 3.1 Pro</td><td>SWE-bench</td><td>63.8%</td></tr>
-      <tr><td><strong>Grok 4.5</strong></td><td>SWE-Bench <strong>Pro</strong>(より難しい別物)</td><td>64.7%</td></tr>
-      <tr><td><strong>Grok 4.5</strong></td><td>DeepSWE 1.1</td><td>53%</td></tr>
+      <tr><th>モデル</th><th>スコア</th></tr>
+      <tr><td>GPT-5.6 Sol</td><td>96.2%</td></tr>
+      <tr><td>Claude Fable 5</td><td>95.0%</td></tr>
+      <tr><td>GPT-5.6 Luna</td><td>93.0%</td></tr>
+      <tr><td>GPT-5.5</td><td>88.7%</td></tr>
+      <tr><td>Claude Opus 4.8</td><td>88.6%</td></tr>
+      <tr><td><strong>Grok 4.5</strong></td><td><strong>86.6%</strong></td></tr>
+      <tr><td>Gemini 3.1 Pro</td><td>80.6%</td></tr>
     </table>
     <p>
-      注意点として、Grok 4.5 のスコアは <strong>SWE-Bench Pro</strong> という難易度の高い別ベンチマークのもので、
-      上の行の SWE-bench Verified とは直接比較できません。
-      xAI は Grok 4.5 のローンチ時に SWE-bench Verified を公表していないため、横並びの比較ができない状態です。
+      Grok 4.5 の 86.6% は xAI 自己申告値ですが、<strong>第三者の vals.ai が独立に再現確認</strong>しています。
+      ただしこのベンチマーク自体が上位モデルで 88% 前後に張り付き、<strong>飽和状態</strong>です。
+      実質的な勝負はより難しい SWE-bench Pro に移っており、
+      そちらでは Gemini 3.1 Pro が 80.6% → 46.1% に落ちるなど、差がはっきり開きます。
     </p>
 
-    <h3>推論・科学(Grok は未公表)</h3>
+    <h3>3. エージェント性能 ← Grok の主戦場</h3>
     <table>
-      <tr><th>ベンチマーク</th><th>Gemini</th><th>GPT-5.4</th><th>Claude</th><th>Grok 4.5</th></tr>
-      <tr><td>GPQA Diamond(科学的推論)</td><td>94.3%</td><td>92.8%</td><td>91.3%</td><td>未公表</td></tr>
-      <tr><td>ARC-AGI-2(抽象推論)</td><td>77.1%</td><td>73.3%</td><td>-</td><td>未公表</td></tr>
+      <tr><th>ベンチマーク</th><th>Grok 4.5 の結果</th></tr>
+      <tr><td>Artificial Analysis「エージェント的ツール利用」</td><td><strong>全モデル中1位</strong></td></tr>
+      <tr><td>Terminal-Bench 2.1</td><td>83.3%(Opus 4.8 に +4.4 で勝ち)</td></tr>
+      <tr><td>Long-Horizon Terminal-Bench</td><td>0.51 で <strong>21モデル中1位</strong></td></tr>
+      <tr><td>τ³-Banking(顧客対応エージェント)</td><td>33% で<strong>評価対象中トップ</strong></td></tr>
+      <tr><td>Harvey's Legal Agent Benchmark(法務)</td><td><strong>1位</strong></td></tr>
     </table>
     <p>
-      xAI は Grok 4.5 のローンチページで GPQA / MMLU / AIME / ARC-AGI-2 といった
-      古典的な学術ベンチマークを一切載せませんでした。
-      「不利な数字を出さなかったのでは」という見方が出ています。
-      ただし同時期に GPT-5.6 も同様に非公開だったため、
-      「学術ベンチマークで競う時代が終わりつつある」という業界全体の流れの一部でもあります。
+      総合指数で4位のモデルが、ターミナル操作・長時間タスク・業務エージェントでは軒並み首位を取っています。
+      GDPval-AA v2、τ³-Banking、Terminal-Bench v2.1 の3本では
+      <strong>Claude Opus 4.8 や GPT-5.5 と同等かそれ以上</strong>という評価です。
     </p>
 
-    <h3>価格(100万トークンあたり 入力 / 出力)</h3>
+    <h3>4. 直接対決の勝敗</h3>
     <table>
-      <tr><th>モデル</th><th>入力</th><th>出力</th></tr>
+      <tr><th>対戦相手</th><th>公開ベンチ4本での結果</th></tr>
+      <tr><td>Claude Opus 4.8</td><td><strong>2勝2敗</strong>(勝ち: DeepSWE 1.0 +6.25、Terminal Bench +4.4 / 負け: DeepSWE 1.1 −6、SWE-Bench Pro −4.5)</td></tr>
+      <tr><td>Claude Fable 5</td><td><strong>0勝4敗</strong></td></tr>
+    </table>
+    <p>
+      傾向がはっきりしています。
+      <strong>Grok が勝つのはターミナル寄り・スコープの明確なタスク</strong>、
+      <strong>Opus が勝つのは新しくて雑然としたリポジトリ規模のタスク</strong>です。
+      大規模コードベースのアーキテクチャを理解してから手を入れる必要がある課題、
+      厳密な指示追従、構造化されたエージェントワークフローでは Opus 4.8 のほうが安定する、と評価されています。
+    </p>
+
+    <h3>5. コスト効率 ← Grok の最大の武器</h3>
+    <table>
+      <tr><th>モデル</th><th>入力 / 100万トークン</th><th>出力 / 100万トークン</th></tr>
       <tr><td><strong>Grok 4.5</strong></td><td><strong>$2</strong></td><td><strong>$6</strong></td></tr>
       <tr><td>Gemini 3.1 Pro</td><td>$2</td><td>$12</td></tr>
       <tr><td>Grok 4</td><td>$2</td><td>$15</td></tr>
       <tr><td>GPT-5.4</td><td>$2.50</td><td>$15</td></tr>
       <tr><td>Claude Opus 4.6</td><td>$15</td><td>$75</td></tr>
     </table>
-    <p>Grok の一貫した強みは<strong>価格</strong>です。特に Grok 4.5 の出力 $6 は、性能帯を考えるとかなり安い部類です。</p>
+    <p>
+      単価だけではありません。<strong>トークン効率</strong>も効いています。
+      SWE-Bench Pro のタスクを解くのに Grok 4.5 は平均 <strong>15,954</strong> 出力トークンしか使わないのに対し、
+      Opus 4.8(max)は <strong>67,020</strong> — <strong>約4.2倍</strong>の差があります。
+    </p>
+    <p>
+      単価の差(出力 $6 対 $75 で12.5倍)とトークン量の差(4.2倍)が掛け算になるため、
+      同じ仕事をさせたときの<strong>実質コスト差は約17倍</strong>に達するという試算があります。
+      エージェントループを大量に回す用途では、数ポイントの精度差より総コストのほうが効くため、
+      ここが Grok 4.5 の選定理由になります。
+    </p>
 
-    <h3>各社が賭けているもの</h3>
+    <h3>6. 速度・コンテキスト</h3>
+    <table>
+      <tr><th>項目</th><th>Grok 4.5</th><th>評価</th></tr>
+      <tr><td>出力速度</td><td>約80 TPS(計測値は 56.8〜91.3 とばらつく)</td><td>同価格帯の推論モデル中央値 67.1 TPS と同程度〜やや上</td></tr>
+      <tr><td>最初のトークンまで(TTFT)</td><td>9.61秒</td><td><strong>遅い</strong>。同価格帯の中央値 2.79秒の3倍以上</td></tr>
+      <tr><td>コンテキスト</td><td>50万トークン</td><td>長いが、Grok 4 の200万トークンからは縮小</td></tr>
+      <tr><td>推論の深さ</td><td>設定可能(high 設定でスコア +2)</td><td>コストと精度のトレードオフを調整できる</td></tr>
+    </table>
+    <p>
+      TTFT が10秒近いのは対話用途では体感的に厳しく、
+      <strong>裏で回すバッチ・エージェント用途向き</strong>という性格をよく表しています。
+    </p>
+
+    <h3>7. 安全性 ← 最大の弱点</h3>
+    <p>
+      ある日本語の独自テストでは、Grok は総合 72.1点で3位。
+      内訳は<strong>文章生成 86.8点(1位)</strong>、コーディング 86.3点(2位)と強い一方、
+      <strong>安全性 69.3点</strong>と画像 43.3点が足を引っ張っています。
+    </p>
+    <p>
+      具体的な問題として、2024年末〜2025年にかけて Grok の画像生成で
+      実在の政治家・著名人の脱衣画像が大量生成・拡散される事態が起きました。
+      他社が設けている人物の尊厳を守るフィルタを回避しやすい構造だと批判されており、
+      各国で規制の議論が続いています。
+      企業導入では<strong>「安全性を許容できるかが分かれ目」</strong>とされます。
+    </p>
+
+    <h3>8. 各社が賭けているもの</h3>
     <table>
       <tr><th>モデル</th><th>強みの方向性</th></tr>
-      <tr><td>Grok</td><td>マルチエージェント協調、X 由来のリアルタイムデータ、価格、長いコンテキスト(200万トークン)</td></tr>
-      <tr><td>GPT</td><td>コンピュータ操作(computer use)、コーディング</td></tr>
-      <tr><td>Claude</td><td>ツールを使った推論、エージェント性能</td></tr>
-      <tr><td>Gemini</td><td>科学的推論、コスト効率</td></tr>
+      <tr><td><strong>Grok</strong></td><td>エージェント・ツール利用、ターミナル操作、コスト効率、X 由来のリアルタイムデータ</td></tr>
+      <tr><td>GPT</td><td>コーディングの絶対精度、大規模コードベースの深い推論、コンピュータ操作</td></tr>
+      <tr><td>Claude</td><td>総合知能、複雑なアーキテクチャ推論、指示追従、ツールを使った推論</td></tr>
+      <tr><td>Gemini</td><td>科学的推論、長文コンテキスト、マルチモーダル、コスト効率</td></tr>
     </table>
+    <p>
+      「どれが一番か」に単一の答えはなく、軸ごとにチャンピオンが違う、というのが2026年8月の状況です。
+    </p>
 
     <h2>学習インフラ:Colossus</h2>
     <p>
@@ -190,26 +258,42 @@
       <tr><th>強み</th><th>弱み・リスク</th></tr>
       <tr>
         <td>
+          ・<strong>エージェント用途で全モデル中1位</strong><br>
+          ・実質コストが Opus 比で約17分の1<br>
+          ・トークン効率が4.2倍良い<br>
           ・圧倒的な計算資源(Colossus 2GW 級)<br>
-          ・価格が安い($2/$6)<br>
           ・X のリアルタイムデータ連携<br>
-          ・200万トークンの長いコンテキスト<br>
           ・SpaceX と統合し資本・エネルギー面で盤石
         </td>
         <td>
+          ・<strong>安全性の評価が低い</strong>(ディープフェイク問題)<br>
+          ・総合知能では4位、Fable 5 には0勝4敗<br>
+          ・大規模コードベースの構造理解は苦手<br>
+          ・TTFT 9.61秒と応答開始が遅い<br>
           ・創業メンバーがほぼ全員退社、研究者80人以上が離脱<br>
-          ・Grok 5 が3四半期連続で遅延<br>
-          ・総合指数で4位、トップ集団に届いていない<br>
-          ・主要な学術ベンチマークを公表しない<br>
-          ・コア研究能力を一から再構築する必要がある
+          ・Grok 5 が3四半期連続で遅延
         </td>
       </tr>
     </table>
     <p>
-      一言でいうと、<strong>ハードウェアと資本は世界最強クラスだが、それを使いこなす頭脳が抜けてしまった</strong>、
-      というのが2026年8月時点の Grok の状況です。
-      Grok 5(6兆パラメータ)が出るかどうかが、この評価を覆せるかの分水嶺になりそうです。
+      一言でいうと、<strong>総合力ではトップ3に届かないが、エージェントを大量に回す用途では
+      コスト効率で他を圧倒する「実務的な選択肢」</strong>というのが2026年8月時点の Grok です。
+      弱点は性能そのものより、<strong>安全性と、それを作る研究チームが抜けてしまったこと</strong>にあります。
+      Grok 5(6兆パラメータ)が出るかどうかが、総合力でトップ集団に食い込めるかの分水嶺になりそうです。
     </p>
+
+    <h2>用途別に選ぶなら</h2>
+    <table>
+      <tr><th>やりたいこと</th><th>向いているモデル</th></tr>
+      <tr><td>エージェントを大量に回す / ターミナル作業の自動化</td><td><strong>Grok 4.5</strong>(コスト効率が決定的)</td></tr>
+      <tr><td>スコープの明確なチケットを大量にこなす</td><td><strong>Grok 4.5</strong></td></tr>
+      <tr><td>大規模コードベースの設計理解が要る改修</td><td>Claude Opus / GPT-5.6 Sol</td></tr>
+      <tr><td>コーディングの絶対精度</td><td>GPT-5.6 Sol / Claude Fable 5</td></tr>
+      <tr><td>複雑な指示追従・構造化ワークフロー</td><td>Claude Opus</td></tr>
+      <tr><td>長文・マルチモーダル分析</td><td>Gemini 3.1 Pro</td></tr>
+      <tr><td>SNS のリアルタイム情報が必要</td><td><strong>Grok</strong></td></tr>
+      <tr><td>安全性・コンプライアンスが最優先</td><td>Grok は避けたほうが無難</td></tr>
+    </table>
 
     <h2>出典</h2>
     <ul class="source-list">
@@ -219,11 +303,17 @@
       <li><a href="https://www.cnbc.com/2026/02/10/musks-xai-loses-second-co-founder-in-two-days-as-jimmy-ba-departs.html" target="_blank" rel="noopener">Musk's xAI loses second co-founder in two days as Jimmy Ba departs (CNBC)</a></li>
       <li><a href="https://www.cnbc.com/2026/02/11/musk-announces-xai-re-org-following-key-departures-spacex-merger.html" target="_blank" rel="noopener">Musk announces xAI re-org following co-founder departures (CNBC)</a></li>
       <li><a href="https://techcrunch.com/2026/05/14/elon-musks-spacexai-has-been-bleeding-staff-since-its-merger/" target="_blank" rel="noopener">Elon Musk's SpaceXAI has been bleeding staff since its merger (TechCrunch)</a></li>
-      <li><a href="https://the-decoder.com/half-of-xais-co-founders-have-now-left-elon-musks-ai-startup/" target="_blank" rel="noopener">Half of xAI's co-founders have now left Elon Musk's AI startup (the decoder)</a></li>
       <li><a href="https://thenextweb.com/news/xai-all-cofounders-departed-musk-spacex-rebuild" target="_blank" rel="noopener">All 11 xAI co-founders have now reportedly left (TNW)</a></li>
-      <li><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noopener">Artificial Analysis Intelligence Index</a></li>
-      <li><a href="https://benchlm.ai/models/grok-4-5" target="_blank" rel="noopener">Grok 4.5 Benchmarks, Pricing &amp; Speed (BenchLM.ai)</a></li>
-      <li><a href="https://braindetox.kr/en/posts/ai_model_comparison_2026.html" target="_blank" rel="noopener">2026 AI Model Comparison - Claude Opus 5 vs GPT-5.6 vs Gemini 3.1 Pro vs Grok 4.3</a></li>
+      <li><a href="https://artificialanalysis.ai/articles/grok-4-5-brings-spacexai-to-the-the-intelligence-frontier" target="_blank" rel="noopener">Grok 4.5 brings SpaceXAI to the intelligence frontier (Artificial Analysis)</a></li>
+      <li><a href="https://artificialanalysis.ai/models/grok-4-5" target="_blank" rel="noopener">Grok 4.5 (high) - Intelligence, Performance &amp; Price Analysis (Artificial Analysis)</a></li>
+      <li><a href="https://www.vals.ai/benchmarks/swebench" target="_blank" rel="noopener">SWE-bench Verified リーダーボード (vals.ai)</a></li>
+      <li><a href="https://www.mindstudio.ai/blog/grok-4-5-vs-claude-opus-4-8-agentic-coding" target="_blank" rel="noopener">Grok 4.5 vs Claude Opus 4.8: Which Model Wins for Agentic Coding? (MindStudio)</a></li>
+      <li><a href="https://www.mindstudio.ai/blog/grok-4-5-vs-claude-opus-4-8-comparison" target="_blank" rel="noopener">Grok 4.5 vs Claude Opus 4.8: Cost, Speed, and Real-World Coding Results (MindStudio)</a></li>
+      <li><a href="https://ai-revolution.co.jp/media/what-is-grok-4-5/" target="_blank" rel="noopener">Grok 4.5とは？API料金$2/$6・V9基盤・「Opus級性能」の実態を検証 (AI革命)</a></li>
+      <li><a href="https://we0.ai/ja/articles/grok-45-coding-benchmarks-token-efficiency" target="_blank" rel="noopener">Grok 4.5解説：コーディングベンチマーク・トークン効率・API価格 (we0.ai)</a></li>
+      <li><a href="https://www.aierabi.jp/model/grok" target="_blank" rel="noopener">Grokの評価・料金【2026年最新】 (AI選び)</a></li>
+      <li><a href="https://uravation.com/media/grok-420-multiagent-enterprise-guide-2026/" target="_blank" rel="noopener">Grok 4.20完全ガイド｜4エージェント協調と誤答率4.2% (Uravation)</a></li>
+      <li><a href="https://gensakuwomitai.net/grok-kisei/" target="_blank" rel="noopener">Grok規制の全貌：なぜイーロン・マスクのAIは世界中で問題視されるのか</a></li>
       <li><a href="https://introl.com/blog/xai-colossus-2-gigawatt-expansion-555k-gpus-january-2026" target="_blank" rel="noopener">xAI Colossus Hits 2 GW: 555,000 GPUs, $18B, Largest AI Site (Introl)</a></li>
       <li><a href="https://interestingengineering.com/ai-robotics/elon-musk-xai-gigawatt-scale-ai-training-cluster" target="_blank" rel="noopener">xAI launches world-first gigawatt-scale AI training cluster for Grok</a></li>
       <li><a href="https://www.nxcode.io/resources/news/grok-5-release-date-latest-news-2026" target="_blank" rel="noopener">Grok 5 Release Date: July 2026 Update, Grok 4.5 and What's Next (NxCode)</a></li>
