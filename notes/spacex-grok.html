@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpaceX と Grok | メモ</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="back"><a href="../index.html">← 一覧へ戻る</a></nav>
+
+  <article>
+    <h1>SpaceX と Grok</h1>
+    <p class="meta">最終更新: 2026-08-07 / 出典: ニュース記事・ベンチマーク集計サイト</p>
+
+    <div class="note-box">
+      <strong>読むときの注意。</strong>
+      このページの数値は、一次情報(各社の公式発表)ではなく、それをまとめた
+      ニュース記事やベンチマーク集計サイトから拾ったものです。
+      サイトによって数字が食い違うもの、比較対象の世代がズレているものがあります。
+      重要な判断に使う場合は下部の出典から原典を確認してください。
+      なお、このページは Claude(Anthropic)が作成しており、比較対象に Claude 自身が含まれます。
+    </div>
+
+    <h2>そもそも SpaceX と Grok の関係</h2>
+    <p>
+      Grok は、イーロン・マスク氏が2023年に設立した AI 企業 <strong>xAI</strong> の大規模言語モデルです。
+      もともと SpaceX とは別会社でしたが、2026年に統合されました。
+    </p>
+    <table>
+      <tr><th>時期</th><th>できごと</th></tr>
+      <tr><td>2026年2月2日</td><td>SpaceX が xAI を全株式交換で買収。xAI の評価額 2,500億ドル、統合後の企業価値は約1.25兆ドルとされる</td></tr>
+      <tr><td>2026年2月11日</td><td>共同創業者の相次ぐ退社を受け、マスク氏が組織再編を発表</td></tr>
+      <tr><td>2026年5月7日</td><td>xAI を独立会社として解散。Grok と X を SpaceX 傘下の AI 部門「<strong>SpaceXAI</strong>」に統合すると発表</td></tr>
+    </table>
+    <p>
+      狙いは<strong>計算資源とエネルギーの確保</strong>とされています。
+      SpaceX は「SpaceX Orbital Data Center System」として最大100万基の衛星運用を申請しており、
+      ほぼ常時得られる太陽光で軌道上の AI を動かす構想が語られています。
+      ただしこれは構想段階の話で、現在の Grok の学習は地上の Colossus で行われています。
+    </p>
+
+    <h2>開発者・研究者</h2>
+
+    <h3>創業メンバー(12人)</h3>
+    <p>xAI は Google DeepMind、Google Research、Microsoft、OpenAI 出身者を中心とする12人で始まりました。主な顔ぶれ:</p>
+    <table>
+      <tr><th>人物</th><th>役割・経歴</th></tr>
+      <tr>
+        <td>Igor Babuschkin</td>
+        <td>元 Google DeepMind。チーフエンジニアとして、Colossus の巨大 GPU 群とモデル学習をつなぐ技術アーキテクチャ全体を統括。2025年8月に退社</td>
+      </tr>
+      <tr>
+        <td>Jimmy Ba</td>
+        <td>トロント大学の助教。ジェフリー・ヒントン氏に師事し、深層学習で最も広く使われる最適化アルゴリズム <strong>Adam</strong> の共著者。xAI では約900人の AI チューターを抱える Grok の学習パイプラインを統括。2026年2月に退社</td>
+      </tr>
+      <tr><td>Christian Szegedy</td><td>元 Google Research。Inception / BatchNorm など画像認識の基礎研究で知られる。退社済み</td></tr>
+      <tr><td>Greg Yang</td><td>元 Microsoft Research。Tensor Programs / μP(超巨大モデルのハイパーパラメータ転移)理論の研究者</td></tr>
+      <tr><td>Tony Wu</td><td>元 Google。数学推論(Minerva 系)の研究</td></tr>
+      <tr><td>Kyle Kosic / Manuel Kroiss / Ross Nordeen ほか</td><td>いずれも退社済み</td></tr>
+    </table>
+
+    <h3>大量離脱という現状</h3>
+    <p>
+      SpaceX による買収前後で、<strong>創業メンバーはほぼ全員が退社</strong>したと報じられています。
+      報道によって「12人中9人」「11人全員」と数字がばらつきますが、
+      最後の Manuel Kroiss 氏と Ross Nordeen 氏が2026年3月末に去ったとされます。
+      さらに2026年1〜3月だけで80人以上の AI エンジニア・研究者が離脱し、
+      50人以上が Meta や Thinking Machines へ移ったとの報道もあります。
+    </p>
+    <p>
+      抜けたのはチーフエンジニア、事前学習チームのリード、Grok 学習のリードといった中核ポジションです。
+      現在は<strong>マスク氏が CEO</strong>、CFO は元モルガン・スタンレーの Anthony Armstrong 氏で、
+      技術面の日々の指揮は残ったメンバーに分散している状態と伝えられています。
+      Grok 5 の遅延はこの人材流出と無関係ではない、という見方が多いです。
+    </p>
+
+    <h2>モデルの系譜</h2>
+    <table>
+      <tr><th>モデル</th><th>時期</th><th>特徴</th></tr>
+      <tr>
+        <td>Grok 4</td>
+        <td>2025年</td>
+        <td>4体のエージェントが協調して解く <strong>マルチエージェント構成</strong>、コンテキスト 200万トークン、X(旧 Twitter)のリアルタイムデータ連携</td>
+      </tr>
+      <tr>
+        <td>Grok 4.5<br>(内部名 V9-Medium)</td>
+        <td>2026年7月8日</td>
+        <td>1.5兆パラメータの MoE。<strong>コーディング特化</strong>で、Cursor 上のデータで学習。$2 / $6(100万トークンあたり入力/出力)と安い</td>
+      </tr>
+      <tr>
+        <td>Grok 5</td>
+        <td>未リリース</td>
+        <td>6兆パラメータの MoE を予告。当初2026年 Q1 → Q2 → Q3 以降と後ろ倒しが続いており、2026年8月時点で正式な日付は未公表。Colossus 2 で学習中とされる</td>
+      </tr>
+    </table>
+    <p>
+      周辺プロダクトとしては、Grok Voice(2026年6月4日)、
+      画像→動画のリーダーボードで首位を取った Grok Imagine Video 1.5 などがあります。
+    </p>
+
+    <h2>他の AI との性能比較</h2>
+
+    <h3>総合スコア(Artificial Analysis Intelligence Index / 2026年8月時点)</h3>
+    <table>
+      <tr><th>順位</th><th>モデル</th><th>スコア</th></tr>
+      <tr><td>1</td><td>Claude Opus 5</td><td>61〜63</td></tr>
+      <tr><td>2</td><td>Claude Fable 5</td><td>60</td></tr>
+      <tr><td>3</td><td>GPT-5.6 Sol</td><td>59</td></tr>
+      <tr><td>-</td><td>K3(オープンウェイト最高)</td><td>57</td></tr>
+      <tr><td>4</td><td><strong>Grok 4.5</strong></td><td><strong>54</strong></td></tr>
+    </table>
+    <p>
+      集計サイトによって指数のバージョンが違い、同じ Claude Opus 5 が「63」「61」「60.7%」と表記揺れします。
+      <strong>順位の傾向</strong>を見るものと考えたほうが無難です。
+      Grok 4.5 はフロンティア級の4位につけていますが、トップ集団とは数ポイントの差があります。
+    </p>
+
+    <h3>コーディング</h3>
+    <table>
+      <tr><th>モデル</th><th>ベンチマーク</th><th>スコア</th></tr>
+      <tr><td>GPT-5.5</td><td>SWE-Bench Verified</td><td>88.7%</td></tr>
+      <tr><td>Grok 4</td><td>SWE-bench</td><td>75%</td></tr>
+      <tr><td>GPT-5.4</td><td>SWE-bench</td><td>74.9%</td></tr>
+      <tr><td>Claude</td><td>SWE-bench</td><td>74%+</td></tr>
+      <tr><td>Gemini 3.1 Pro</td><td>SWE-bench</td><td>63.8%</td></tr>
+      <tr><td><strong>Grok 4.5</strong></td><td>SWE-Bench <strong>Pro</strong>(より難しい別物)</td><td>64.7%</td></tr>
+      <tr><td><strong>Grok 4.5</strong></td><td>DeepSWE 1.1</td><td>53%</td></tr>
+    </table>
+    <p>
+      注意点として、Grok 4.5 のスコアは <strong>SWE-Bench Pro</strong> という難易度の高い別ベンチマークのもので、
+      上の行の SWE-bench Verified とは直接比較できません。
+      xAI は Grok 4.5 のローンチ時に SWE-bench Verified を公表していないため、横並びの比較ができない状態です。
+    </p>
+
+    <h3>推論・科学(Grok は未公表)</h3>
+    <table>
+      <tr><th>ベンチマーク</th><th>Gemini</th><th>GPT-5.4</th><th>Claude</th><th>Grok 4.5</th></tr>
+      <tr><td>GPQA Diamond(科学的推論)</td><td>94.3%</td><td>92.8%</td><td>91.3%</td><td>未公表</td></tr>
+      <tr><td>ARC-AGI-2(抽象推論)</td><td>77.1%</td><td>73.3%</td><td>-</td><td>未公表</td></tr>
+    </table>
+    <p>
+      xAI は Grok 4.5 のローンチページで GPQA / MMLU / AIME / ARC-AGI-2 といった
+      古典的な学術ベンチマークを一切載せませんでした。
+      「不利な数字を出さなかったのでは」という見方が出ています。
+      ただし同時期に GPT-5.6 も同様に非公開だったため、
+      「学術ベンチマークで競う時代が終わりつつある」という業界全体の流れの一部でもあります。
+    </p>
+
+    <h3>価格(100万トークンあたり 入力 / 出力)</h3>
+    <table>
+      <tr><th>モデル</th><th>入力</th><th>出力</th></tr>
+      <tr><td><strong>Grok 4.5</strong></td><td><strong>$2</strong></td><td><strong>$6</strong></td></tr>
+      <tr><td>Gemini 3.1 Pro</td><td>$2</td><td>$12</td></tr>
+      <tr><td>Grok 4</td><td>$2</td><td>$15</td></tr>
+      <tr><td>GPT-5.4</td><td>$2.50</td><td>$15</td></tr>
+      <tr><td>Claude Opus 4.6</td><td>$15</td><td>$75</td></tr>
+    </table>
+    <p>Grok の一貫した強みは<strong>価格</strong>です。特に Grok 4.5 の出力 $6 は、性能帯を考えるとかなり安い部類です。</p>
+
+    <h3>各社が賭けているもの</h3>
+    <table>
+      <tr><th>モデル</th><th>強みの方向性</th></tr>
+      <tr><td>Grok</td><td>マルチエージェント協調、X 由来のリアルタイムデータ、価格、長いコンテキスト(200万トークン)</td></tr>
+      <tr><td>GPT</td><td>コンピュータ操作(computer use)、コーディング</td></tr>
+      <tr><td>Claude</td><td>ツールを使った推論、エージェント性能</td></tr>
+      <tr><td>Gemini</td><td>科学的推論、コスト効率</td></tr>
+    </table>
+
+    <h2>学習インフラ:Colossus</h2>
+    <p>
+      Grok の学習は、テネシー州メンフィスの自社データセンター群「Colossus」で行われています。
+      規模は他社と比べても突出しています。
+    </p>
+    <ul>
+      <li><strong>Colossus 1</strong>: NVIDIA GPU 約23万基(うち GB200 が3.2万基)</li>
+      <li><strong>Colossus 2</strong>: 2026年1月稼働。世界初の<strong>ギガワット級</strong> AI 学習クラスタ。GB200 / GB300 を55万基規模で順次投入</li>
+      <li><strong>全体目標</strong>: 55.5万基〜100万基超の GPU、総電力 2GW。GPU だけで約180億ドルの投資規模</li>
+      <li>2026年3月、隣接地に約6.59億ドルの建設許可を申請し拡張中</li>
+      <li>2GW は「次に大きい AI 学習施設の4倍」とされる</li>
+    </ul>
+    <p>
+      余談ですが、2026年には Anthropic が Colossus の GPU 22万基を借り受けたという報道もあり、
+      競合同士でも計算資源はやり取りされています。
+    </p>
+
+    <h2>まとめ:Grok の立ち位置</h2>
+    <table>
+      <tr><th>強み</th><th>弱み・リスク</th></tr>
+      <tr>
+        <td>
+          ・圧倒的な計算資源(Colossus 2GW 級)<br>
+          ・価格が安い($2/$6)<br>
+          ・X のリアルタイムデータ連携<br>
+          ・200万トークンの長いコンテキスト<br>
+          ・SpaceX と統合し資本・エネルギー面で盤石
+        </td>
+        <td>
+          ・創業メンバーがほぼ全員退社、研究者80人以上が離脱<br>
+          ・Grok 5 が3四半期連続で遅延<br>
+          ・総合指数で4位、トップ集団に届いていない<br>
+          ・主要な学術ベンチマークを公表しない<br>
+          ・コア研究能力を一から再構築する必要がある
+        </td>
+      </tr>
+    </table>
+    <p>
+      一言でいうと、<strong>ハードウェアと資本は世界最強クラスだが、それを使いこなす頭脳が抜けてしまった</strong>、
+      というのが2026年8月時点の Grok の状況です。
+      Grok 5(6兆パラメータ)が出るかどうかが、この評価を覆せるかの分水嶺になりそうです。
+    </p>
+
+    <h2>出典</h2>
+    <ul class="source-list">
+      <li><a href="https://space-connect.jp/spacex-xai/" target="_blank" rel="noopener">SpaceX、xAIを買収し宇宙×AIの統合戦略が本格始動 (SPACE CONNECT)</a></li>
+      <li><a href="https://www.sbbit.jp/article/cont1/179923" target="_blank" rel="noopener">イーロン・マスク氏「SpaceX」と「xAI」統合を正式発表 (ビジネス+IT)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/SpaceXAI" target="_blank" rel="noopener">SpaceXAI (Wikipedia)</a></li>
+      <li><a href="https://www.cnbc.com/2026/02/10/musks-xai-loses-second-co-founder-in-two-days-as-jimmy-ba-departs.html" target="_blank" rel="noopener">Musk's xAI loses second co-founder in two days as Jimmy Ba departs (CNBC)</a></li>
+      <li><a href="https://www.cnbc.com/2026/02/11/musk-announces-xai-re-org-following-key-departures-spacex-merger.html" target="_blank" rel="noopener">Musk announces xAI re-org following co-founder departures (CNBC)</a></li>
+      <li><a href="https://techcrunch.com/2026/05/14/elon-musks-spacexai-has-been-bleeding-staff-since-its-merger/" target="_blank" rel="noopener">Elon Musk's SpaceXAI has been bleeding staff since its merger (TechCrunch)</a></li>
+      <li><a href="https://the-decoder.com/half-of-xais-co-founders-have-now-left-elon-musks-ai-startup/" target="_blank" rel="noopener">Half of xAI's co-founders have now left Elon Musk's AI startup (the decoder)</a></li>
+      <li><a href="https://thenextweb.com/news/xai-all-cofounders-departed-musk-spacex-rebuild" target="_blank" rel="noopener">All 11 xAI co-founders have now reportedly left (TNW)</a></li>
+      <li><a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index" target="_blank" rel="noopener">Artificial Analysis Intelligence Index</a></li>
+      <li><a href="https://benchlm.ai/models/grok-4-5" target="_blank" rel="noopener">Grok 4.5 Benchmarks, Pricing &amp; Speed (BenchLM.ai)</a></li>
+      <li><a href="https://braindetox.kr/en/posts/ai_model_comparison_2026.html" target="_blank" rel="noopener">2026 AI Model Comparison - Claude Opus 5 vs GPT-5.6 vs Gemini 3.1 Pro vs Grok 4.3</a></li>
+      <li><a href="https://introl.com/blog/xai-colossus-2-gigawatt-expansion-555k-gpus-january-2026" target="_blank" rel="noopener">xAI Colossus Hits 2 GW: 555,000 GPUs, $18B, Largest AI Site (Introl)</a></li>
+      <li><a href="https://interestingengineering.com/ai-robotics/elon-musk-xai-gigawatt-scale-ai-training-cluster" target="_blank" rel="noopener">xAI launches world-first gigawatt-scale AI training cluster for Grok</a></li>
+      <li><a href="https://www.nxcode.io/resources/news/grok-5-release-date-latest-news-2026" target="_blank" rel="noopener">Grok 5 Release Date: July 2026 Update, Grok 4.5 and What's Next (NxCode)</a></li>
+    </ul>
+  </article>
+
+  <footer>個人用メモページ / my-first-project</footer>
+</div>
+</body>
+</html>
